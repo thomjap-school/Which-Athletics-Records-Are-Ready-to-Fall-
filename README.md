@@ -1,6 +1,6 @@
 # 🏃 Analyseur de Records de Club
 
-Lit un PDF de records de club d'athlétisme via **Gemini 2.5 Pro** et classe les records les plus faciles à battre grâce à une comparaison vitesse club / vitesse mondiale.
+Lit un PDF de records de club d'athlétisme via **OPENROUTER** et classe les records les plus faciles à battre grâce à une comparaison vitesse club / vitesse mondiale.
 
 ## Structure
 
@@ -14,15 +14,26 @@ athle_records/
 ## Installation
 
 ```bash
-pip install google-generativeai
-export GEMINI_API_KEY="AIza..."
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Copy the environment file and fill in the variables:
+
+```bash
+cp .env.example .env
+```
+
+```env
+OPENROUTER_API_KEY="your_openrouter_api_key_here"
 ```
 
 ## Utilisation
 
 ```bash
 # Analyse complète
-python analyze_records.py records.pdf
+python analyze_records.py PDF/records.pdf
 
 # Filtrer une catégorie
 python analyze_records.py records.pdf --categorie "Seniors Masculins"
